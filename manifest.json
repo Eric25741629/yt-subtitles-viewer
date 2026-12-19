@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube 即時翻譯字幕",
+  "version": "0.5.0",
+  "description": "在 YouTube 影片頁顯示即時翻譯字幕（只能觀看）。",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://translate.infinite25741629.uk/*"
+  ],
+  "action": {
+    "default_title": "開啟 / 關閉翻譯字幕"
+  },
+  "background": {
+    "service_worker": "net.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "overlay.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "shared.js",
+        "settings_bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
